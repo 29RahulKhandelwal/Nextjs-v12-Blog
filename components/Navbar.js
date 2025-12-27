@@ -15,9 +15,9 @@ const Navbar = () => {
             <li>About</li>
           </a>
         </Link>
-        <Link href="/blog">
+        <Link href="/blogs">
           <a>
-            <li>Blog</li>
+            <li>Blogs</li>
           </a>
         </Link>
         <Link href="/contact">
