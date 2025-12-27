@@ -16,6 +16,7 @@ export default function Home() {
       <nav className={styles.mainnav}>
         <ul>
           <Link href="/">
+            {/* <Link> was not a real HTML element. It was a wrapper that added client-side navigation behavior, but the actual clickable element still needed to be an HTML <a>. */}
             <a>
               <li>Home</li>
             </a>
