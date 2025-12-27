@@ -3,8 +3,8 @@ import React from "react";
 
 const Post = () => {
   const router = useRouter();
-  const { sno } = router.query;
-  return <div>{sno}</div>;
+  const { slug } = router.query;
+  return <div>{slug}</div>;
 };
 
 export default Post;
