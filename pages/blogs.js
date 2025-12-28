@@ -1,20 +1,7 @@
-import React, { useEffect, useState } from "react";
 import styles from "../styles/Blogs.module.css";
 import Link from "next/link";
 
-const Blogs = () => {
-  const [blogsData, setBlogsData] = useState([]);
-
-  async function fetchBlogs() {
-    const response = await fetch("http://localhost:3000/api/blogs");
-    const json = await response.json();
-    setBlogsData(json);
-  }
-
-  useEffect(() => {
-    fetchBlogs();
-  }, []);
-
+const Blogs = ({ blogsData }) => {
   return (
     <div className={styles.container}>
       <main className={styles.main}>
@@ -31,5 +18,16 @@ const Blogs = () => {
     </div>
   );
 };
+
+export async function getServerSideProps() {
+  const response = await fetch("http://localhost:3000/api/blogs");
+  const json = await response.json();
+
+  return {
+    props: {
+      blogsData: json,
+    }, // will be passed to the page component as props
+  };
+}
 
 export default Blogs;

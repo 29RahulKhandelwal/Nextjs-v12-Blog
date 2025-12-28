@@ -1,27 +1,6 @@
 import styles from "../../styles/BlogPost.module.css";
-import { useRouter } from "next/router";
-import React, { useEffect, useState } from "react";
 
-const Blog = () => {
-  const router = useRouter();
-  const { slug } = router.query;
-
-  const [blogData, setBlogData] = useState();
-
-  useEffect(() => {
-    if (!router.isReady || !slug) return;
-
-    async function fetchBlog() {
-      const response = await fetch(
-        `http://localhost:3000/api/blog?slug=${slug}`
-      );
-      const json = await response.json();
-      setBlogData(json);
-    }
-
-    fetchBlog();
-  }, [router.isReady, slug]);
-
+const Blog = ({ blogData }) => {
   return (
     <div className={styles.container}>
       {blogData && (
@@ -34,5 +13,17 @@ const Blog = () => {
     </div>
   );
 };
+
+export async function getServerSideProps(context) {
+  const { slug } = context.query;
+  const response = await fetch(`http://localhost:3000/api/blog?slug=${slug}`);
+  const json = await response.json();
+
+  return {
+    props: {
+      blogData: json,
+    }, // will be passed to the page component as props
+  };
+}
 
 export default Blog;
