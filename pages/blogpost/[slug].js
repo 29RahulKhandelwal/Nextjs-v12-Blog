@@ -1,4 +1,5 @@
 import styles from "../../styles/BlogPost.module.css";
+import * as fs from "fs";
 
 const Blog = ({ blogData }) => {
   return (
@@ -14,14 +15,36 @@ const Blog = ({ blogData }) => {
   );
 };
 
-export async function getServerSideProps(context) {
-  const { slug } = context.query;
-  const response = await fetch(`http://localhost:3000/api/blog?slug=${slug}`);
-  const json = await response.json();
+export async function getStaticPaths() {
+  return {
+    paths: [
+      {
+        params: {
+          slug: "how-to-learn",
+        },
+      },
+      {
+        params: {
+          slug: "how-to",
+        },
+      },
+      {
+        params: {
+          slug: "lorem-100",
+        },
+      },
+    ],
+    fallback: true, // false or 'blocking
+  };
+}
+
+export async function getStaticProps(context) {
+  const { slug } = context.params;
+  const blog = await fs.promises.readFile(`blogData/${slug}.json`, "utf-8");
 
   return {
     props: {
-      blogData: json,
+      blogData: JSON.parse(blog),
     }, // will be passed to the page component as props
   };
 }

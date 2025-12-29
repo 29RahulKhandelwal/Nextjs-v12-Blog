@@ -1,6 +1,6 @@
 import Head from "next/head";
 import styles from "../styles/Home.module.css";
-import Image from "next/image";
+// import Image from "next/image";
 
 export default function Home() {
   return (
@@ -19,7 +19,8 @@ export default function Home() {
             width={237}
             height={158}
             alt="cover-image"
-          /> */}
+          /> */}{" "}
+          {/* Cannot use Next Image component in SSG */}
           <img
             className={styles.myImg}
             src="/homeimg.jfif"

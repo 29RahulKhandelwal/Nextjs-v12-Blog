@@ -1,5 +1,6 @@
 import styles from "../styles/Blogs.module.css";
 import Link from "next/link";
+import * as fs from "fs";
 
 const Blogs = ({ blogsData }) => {
   return (
@@ -19,13 +20,17 @@ const Blogs = ({ blogsData }) => {
   );
 };
 
-export async function getServerSideProps() {
-  const response = await fetch("http://localhost:3000/api/blogs");
-  const json = await response.json();
+export async function getStaticProps() {
+  const data = await fs.promises.readdir("blogData");
+  const blogs = [];
+  for (let i = 0; i < data.length; i++) {
+    const blog = await fs.promises.readFile(`blogData/${data[i]}`, "utf-8");
+    blogs.push(JSON.parse(blog));
+  }
 
   return {
     props: {
-      blogsData: json,
+      blogsData: blogs,
     }, // will be passed to the page component as props
   };
 }
