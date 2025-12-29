@@ -11,7 +11,7 @@ const Blogs = ({ blogsData }) => {
             <Link href={`/blogpost/${blog.slug}`}>
               <a className={styles.blogItemh3}>{blog.title}</a>
             </Link>
-            <p className={styles.blogItemp}>{blog.content.slice(0, 250)}...</p>
+            <p className={styles.blogItemp}>{blog.metadesc.slice(0, 250)}...</p>
             <button className={styles.btn}>Read More</button>
           </div>
         ))}

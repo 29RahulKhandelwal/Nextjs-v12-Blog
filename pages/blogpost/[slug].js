@@ -2,13 +2,17 @@ import styles from "../../styles/BlogPost.module.css";
 import * as fs from "fs";
 
 const Blog = ({ blogData }) => {
+  function createMarkup(content) {
+    return { __html: content };
+  }
+
   return (
     <div className={styles.container}>
       {blogData && (
         <main className={styles.main}>
           <h1>{blogData.title}</h1>
           <hr />
-          <div>{blogData.content}</div>
+          <div dangerouslySetInnerHTML={createMarkup(blogData.content)}></div>
         </main>
       )}
     </div>
