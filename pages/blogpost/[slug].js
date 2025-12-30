@@ -1,3 +1,4 @@
+import Head from "next/head";
 import styles from "../../styles/BlogPost.module.css";
 import * as fs from "fs";
 
@@ -7,15 +8,23 @@ const Blog = ({ blogData }) => {
   }
 
   return (
-    <div className={styles.container}>
-      {blogData && (
-        <main className={styles.main}>
-          <h1>{blogData.title}</h1>
-          <hr />
-          <div dangerouslySetInnerHTML={createMarkup(blogData.content)}></div>
-        </main>
-      )}
-    </div>
+    <>
+      <Head>
+        <title>{blogData.title ? blogData.title : "Blog"}</title>
+        <meta name="description" content="Developer Blogs Page" />
+        <meta name="keywords" content="nextjs, blogs, reactjs" />
+        <link rel="icon" href="/favicon.ico" />
+      </Head>
+      <div className={styles.container}>
+        {blogData && (
+          <main className={styles.main}>
+            <h1>{blogData.title}</h1>
+            <hr />
+            <div dangerouslySetInnerHTML={createMarkup(blogData.content)}></div>
+          </main>
+        )}
+      </div>
+    </>
   );
 };
 

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import styles from "../styles/Contact.module.css";
+import Head from "next/head";
 
 const Contact = () => {
   const [name, setname] = useState("");
@@ -43,71 +44,79 @@ const Contact = () => {
   };
 
   return (
-    <div className={styles.container}>
-      <h1>Contact Us</h1>
-      <form onSubmit={handleSubmit}>
-        <div className={styles.mb3}>
-          <label htmlFor="name" className={styles.formlabel}>
-            Enter your name
-          </label>
-          <input
-            className={styles.input}
-            type="text"
-            value={name}
-            onChange={handleChange}
-            id="name"
-            name="name"
-            aria-describedby="emailHelp"
-          />
-        </div>
-        <div className={styles.mb3}>
-          <label htmlFor="email" className={styles.formlabel}>
-            Email address
-          </label>
-          <input
-            className={styles.input}
-            type="email"
-            value={email}
-            onChange={handleChange}
-            name="email"
-            id="email"
-            aria-describedby="emailHelp"
-          />
-          <div id="emailHelp" className={styles.formtext}>
-            We will never share your email with anyone else.
+    <>
+      <Head>
+        <title>Contact</title>
+        <meta name="description" content="Developer Blogs Contact Page" />
+        <meta name="keywords" content="nextjs, blogs, reactjs" />
+        <link rel="icon" href="/favicon.ico" />
+      </Head>
+      <div className={styles.container}>
+        <h1>Contact Us</h1>
+        <form onSubmit={handleSubmit}>
+          <div className={styles.mb3}>
+            <label htmlFor="name" className={styles.formlabel}>
+              Enter your name
+            </label>
+            <input
+              className={styles.input}
+              type="text"
+              value={name}
+              onChange={handleChange}
+              id="name"
+              name="name"
+              aria-describedby="emailHelp"
+            />
           </div>
-        </div>
-        <div className={styles.mb3}>
-          <label htmlFor="phone" className={styles.formlabel}>
-            Phone
-          </label>
-          <input
-            className={styles.input}
-            type="phone"
-            value={phone}
-            onChange={handleChange}
-            name="phone"
-            id="phone"
-            required
-          />
-        </div>
-        <div className={styles.mb3}>
-          <label className={styles.formlabel} htmlFor="desc">
-            Elaborate your concern
-          </label>
-          <textarea
-            className={styles.input}
-            value={desc}
-            onChange={handleChange}
-            name="desc"
-            id="desc"
-          />
-        </div>
-        <button type="submit" className={styles.btn}>
-          Submit
-        </button>
-      </form>
-    </div>
+          <div className={styles.mb3}>
+            <label htmlFor="email" className={styles.formlabel}>
+              Email address
+            </label>
+            <input
+              className={styles.input}
+              type="email"
+              value={email}
+              onChange={handleChange}
+              name="email"
+              id="email"
+              aria-describedby="emailHelp"
+            />
+            <div id="emailHelp" className={styles.formtext}>
+              We will never share your email with anyone else.
+            </div>
+          </div>
+          <div className={styles.mb3}>
+            <label htmlFor="phone" className={styles.formlabel}>
+              Phone
+            </label>
+            <input
+              className={styles.input}
+              type="phone"
+              value={phone}
+              onChange={handleChange}
+              name="phone"
+              id="phone"
+              required
+            />
+          </div>
+          <div className={styles.mb3}>
+            <label className={styles.formlabel} htmlFor="desc">
+              Elaborate your concern
+            </label>
+            <textarea
+              className={styles.input}
+              value={desc}
+              onChange={handleChange}
+              name="desc"
+              id="desc"
+            />
+          </div>
+          <button type="submit" className={styles.btn}>
+            Submit
+          </button>
+        </form>
+      </div>
+    </>
   );
 };
 
