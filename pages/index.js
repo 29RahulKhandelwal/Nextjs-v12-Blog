@@ -6,8 +6,8 @@ export default function Home() {
   return (
     <div className={styles.container}>
       <Head>
-        <title>Blogs</title>
-        <meta name="description" content="Blogs App" />
+        <title>Developer Blogs</title>
+        <meta name="description" content="Developer Blogs App" />
         <meta name="keywords" content="nextjs, blogs, reactjs" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -30,7 +30,7 @@ export default function Home() {
           />
         </div>
         <h1 className={styles.title}>
-          <span className="dummy">&lt;Blogs /&gt;</span>
+          <span className="dummy">&lt;Developer Blogs /&gt;</span>
         </h1>
 
         <div>
