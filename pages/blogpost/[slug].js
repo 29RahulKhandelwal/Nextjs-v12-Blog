@@ -29,31 +29,20 @@ const Blog = ({ blogData }) => {
 };
 
 export async function getStaticPaths() {
+  let allBlogs = await fs.promises.readdir(`blogdata`);
+  allBlogs = allBlogs.map((item) => {
+    return { params: { slug: item.split(".")[0] } };
+  });
+
   return {
-    paths: [
-      {
-        params: {
-          slug: "how-to-learn",
-        },
-      },
-      {
-        params: {
-          slug: "how-to",
-        },
-      },
-      {
-        params: {
-          slug: "lorem-100",
-        },
-      },
-    ],
-    fallback: true, // false or 'blocking
+    paths: allBlogs,
+    fallback: false, // false or 'blocking
   };
 }
 
 export async function getStaticProps(context) {
   const { slug } = context.params;
-  const blog = await fs.promises.readFile(`blogData/${slug}.json`, "utf-8");
+  const blog = await fs.promises.readFile(`blogdata/${slug}.json`, "utf-8");
 
   return {
     props: {
