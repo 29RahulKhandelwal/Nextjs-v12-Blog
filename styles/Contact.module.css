@@ -1,6 +1,6 @@
 .container {
   max-width: 45vw;
-  margin: auto;
+  margin: 3rem auto;
 }
 
 .mb3 {
@@ -39,6 +39,5 @@
 @media only screen and (max-width: 600px) {
   .container {
     max-width: 88vw;
-    margin: auto;
   }
 }

@@ -32,7 +32,7 @@ const About = () => {
           hic iure sit vitae officiis eligendi.
         </p>
         <p>We offer the following services</p>
-        <ul>
+        <ul className={`${styles.list}`}>
           <li>Service 1</li>
           <li>Service 2</li>
           <li>Service 3</li>
